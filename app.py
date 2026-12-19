@@ -298,9 +298,9 @@ def dashboard():
 @app.route("/entries")
 @login_required
 def entries():
-    page = int(request.args.get("page", 1))
+    page = request.args.get("page", 1, type=int)
     per_page = 20
-    q = Entry.query.filter_by(user_id=current_user.id)
+    q = db.select(Entry).filter_by(user_id=current_user.id)
 
     # 过滤器
     start_date = request.args.get("start_date")
